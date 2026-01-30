@@ -6,10 +6,8 @@ const Contact = () => {
   return (
     <section className='w-full min-h-screen bg-black text-white flex items-center justify-center flex-col gap-10 relative overflow-hidden'>
       
-      {/* Background Animation */}
       <Meteors />
 
-      {/* Content */}
       <div className="relative z-10 flex flex-col items-center gap-10 w-full">
 
         <p className='text-4xl sm:text-6xl md:text-7xl font-bold'>
