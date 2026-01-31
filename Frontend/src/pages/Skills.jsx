@@ -15,6 +15,7 @@ import Postman from '../assets/Postman.png'
 import Py from '../assets/Py.png'
 import mysql from '../assets/mysql.png'
 import { BorderBeam } from '../components/BorderBeam '
+import AboutMe from '../components/AboutMe'
 
 const Skills = () => {
 
@@ -23,7 +24,7 @@ const Skills = () => {
   const skillsets = [
     { category: "FRONTEND", name: "React", icon: re },
     { category: "FRONTEND", name: "Tailwind", icon: tail },
-    { category: "Backend", name: "C", icon: C },
+    { category: "LANGUAGES", name: "C", icon: C },
     { category: "LANGUAGES", name: "Cpp", icon: Cpp },
     { category: "BACKEND", name: "Express", icon: Exprs },
     { category: "ALL", name: "Git", icon: Git_1 },
@@ -37,10 +38,11 @@ const Skills = () => {
     { category: "LANGUAGES", name: "Mysql", icon: mysql },
   ]
 
-  const filterSkillSet = currentCategory==="ALL" ?skillsets:skillsets.filter((items)=> items.category.toUpperCase()===currentCategory)
+  const filterSkillSet = currentCategory==="ALL" ?skillsets:skillsets.filter((items)=> items.category.toUpperCase()===currentCategory) 
 
 
   return (
+    <>
     <div className='w-full min-h-screen bg-black text-white pt-20 flex justify-center items-center overflow-hidden'>
 
       <div className='w-[90%] min-h-[90%]  p-10 rounded-xl '>
@@ -54,12 +56,16 @@ const Skills = () => {
         </p>
 
         {/* Filter Buttons */}
-        <div className='flex gap-6 mt-8 justify-center text-lg'>
+        <div className='flex gap-6 mt-8 justify-center text-lg '>
           {["ALL", "FRONTEND", "BACKEND", "LANGUAGES"].map((item, i) => (
             <button
               key={i}
-              className='hover:text-amber-300 transition hover:border-b-2 transition-easy pb-3 '
-              onClick={()=>{setCurrentCategory(item)}}
+              className={`hover:text-amber-300 transition hover:border-b-2 transition-easy pb-3 ${
+                currentCategory===item?"text-amber-400 border-amber-400 border-b-2":"text-white"
+              }`}
+             
+              onClick={()=>{setCurrentCategory(item) 
+              }}
             >
               {item}
             </button>
@@ -96,14 +102,10 @@ const Skills = () => {
         </div>
 
       </div>
-      {/* <BorderBeam
-        duration={6}
-        delay={3}
-        size={400}
-        borderWidth={2}
-        className="from-transparent via-blue-500 to-transparent"
-      /> */}
+
     </div>
+      
+    </>
   )
 }
 

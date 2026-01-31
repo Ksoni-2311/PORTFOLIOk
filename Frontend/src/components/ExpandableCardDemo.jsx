@@ -1,8 +1,11 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { act, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useOutsideClick } from "../jsFiles/hooks.js";
+import Blogy from '../assets/Blogy.jpeg'
+import KonvoImg from '../assets/Konvo.jpeg'
+
 
 export function ExpandableCardDemo() {
   const [active, setActive] = useState(null);
@@ -76,18 +79,33 @@ export function ExpandableCardDemo() {
 
               <div>
                 <div className="flex justify-between items-start p-4">
-                  <div className="">
+                  <div className="w-full flex flex-col gap-2 break-words">
+
+                    {/* Title */}
                     <motion.h3
                       layoutId={`title-${active.title}-${id}`}
-                      className="font-medium text-neutral-700 dark:text-neutral-200 text-base">
+                      className="font-semibold text-neutral-700 dark:text-neutral-200 
+               text-base md:text-lg lg:text-xl leading-snug"
+                    >
                       {active.title}
                     </motion.h3>
+
+                    {/* Description */}
                     <motion.p
                       layoutId={`description-${active.description}-${id}`}
-                      className="text-neutral-600 dark:text-neutral-400 text-base">
+                      className="text-neutral-600 dark:text-neutral-400 
+               text-sm md:text-base leading-relaxed"
+                    >
                       {active.description}
                     </motion.p>
+
+                    {/* Framework / Tech Stack */}
+                    <p className="text-sm md:text-base text-amber-400 font-medium break-words">
+                      {active.framework}
+                    </p>
+
                   </div>
+
 
                   <motion.a
                     layout
@@ -188,89 +206,88 @@ export const CloseIcon = () => {
 
 const cards = [
   {
-    description: "Lana Del Rey",
-    title: "Summertime Sadness",
-    src: "https://assets.aceternity.com/demos/lana-del-rey.jpeg",
+    description: "Modern Blogging App",
+    title: "Blogy",
+    src: `${Blogy}`,
     ctaText: "Visit",
-    ctaLink: "https://ui.aceternity.com/templates",
+    framework: `React Nodejs Express MongoDB`,
+    ctaLink: "https://blogy-0dm6.onrender.com/",
     content: () => {
       return (
-        <p>Lana Del Rey, an iconic American singer-songwriter, is celebrated for
-                    her melancholic and cinematic music style. Born Elizabeth Woolridge
-                    Grant in New York City, she has captivated audiences worldwide with
-                    her haunting voice and introspective lyrics. <br /> <br />Her songs
-                    often explore themes of tragic romance, glamour, and melancholia,
-                    drawing inspiration from both contemporary and vintage pop culture.
-                    With a career that has seen numerous critically acclaimed albums, Lana
-                    Del Rey has established herself as a unique and influential figure in
-                    the music industry, earning a dedicated fan base and numerous
-                    accolades.
-                  </p>
+        <>
+          <div className="overflow-y-auto">
+
+            <p>
+              Blogy is a modern Bloging Website where u can write blogs
+              A dynamic MERN-based blogging platform supporting real-time like synchronization across users.<br />
+              • Integrated a Markdown editor with blog creation and editing capabilities for seamless content management.<br />
+              • Enhanced user experience with smooth animations and responsive layouts using Framer Motion
+            </p>
+          </div>
+        </>
       );
     },
   },
   {
-    description: "Babbu Maan",
-    title: "Mitran Di Chhatri",
-    src: "https://assets.aceternity.com/demos/babbu-maan.jpeg",
+    description: "A One to One ChatApp",
+    title: "Konvo",
+    framework: "React.js, Node.js, Express.js, MongoDB, Socket.IO, Zustand, Tailwind CSS",
+    src:`${KonvoImg}`,
     ctaText: "Visit",
-    ctaLink: "https://ui.aceternity.com/templates",
+    ctaLink: "https://konvo-d9y1.onrender.com/",
     content: () => {
       return (
-        <p>Babu Maan, a legendary Punjabi singer, is renowned for his soulful
-                    voice and profound lyrics that resonate deeply with his audience. Born
-                    in the village of Khant Maanpur in Punjab, India, he has become a
-                    cultural icon in the Punjabi music industry. <br /> <br />His songs
-                    often reflect the struggles and triumphs of everyday life, capturing
-                    the essence of Punjabi culture and traditions. With a career spanning
-                    over two decades, Babu Maan has released numerous hit albums and
-                    singles that have garnered him a massive fan following both in India
-                    and abroad.
-                  </p>
+        <p>Konvo is One to One Chat App with enchrypted messages messages sharing <br />
+          • Developed a full-stack real-time 1:1 chat application enabling instant messaging with online status indicators.<br />
+          • Implemented bi-directional real-time communication using Socket.IO with efficient state synchronization via
+          Zustand.<br />
+          • Designed and deployed a responsive UI using React and Tailwind CSS featuring 32 dynamic themes and live
+          profile updates.
+        </p>
       );
     },
   },
 
-  {
-    description: "Metallica",
-    title: "For Whom The Bell Tolls",
-    src: "https://assets.aceternity.com/demos/metallica.jpeg",
-    ctaText: "Visit",
-    ctaLink: "https://ui.aceternity.com/templates",
-    content: () => {
-      return (
-        <p>Metallica, an iconic American heavy metal band, is renowned for their
-                    powerful sound and intense performances that resonate deeply with
-                    their audience. Formed in Los Angeles, California, they have become a
-                    cultural icon in the heavy metal music industry. <br /> <br />Their
-                    songs often reflect themes of aggression, social issues, and personal
-                    struggles, capturing the essence of the heavy metal genre. With a
-                    career spanning over four decades, Metallica has released numerous hit
-                    albums and singles that have garnered them a massive fan following
-                    both in the United States and abroad.
-                  </p>
-      );
-    },
-  },
-  {
-    description: "Lord Himesh",
-    title: "Aap Ka Suroor",
-    src: "https://assets.aceternity.com/demos/aap-ka-suroor.jpeg",
-    ctaText: "Visit",
-    ctaLink: "https://ui.aceternity.com/templates",
-    content: () => {
-      return (
-        <p>Himesh Reshammiya, a renowned Indian music composer, singer, and
-                    actor, is celebrated for his distinctive voice and innovative
-                    compositions. Born in Mumbai, India, he has become a prominent figure
-                    in the Bollywood music industry. <br /> <br />His songs often feature
-                    a blend of contemporary and traditional Indian music, capturing the
-                    essence of modern Bollywood soundtracks. With a career spanning over
-                    two decades, Himesh Reshammiya has released numerous hit albums and
-                    singles that have garnered him a massive fan following both in India
-                    and abroad.
-                  </p>
-      );
-    },
-  },
+  // {
+  //   description: "Metallica",
+  //   title: "For Whom The Bell Tolls",
+  //   src: "https://assets.aceternity.com/demos/metallica.jpeg",
+  //   ctaText: "Visit",
+  //   ctaLink: "https://ui.aceternity.com/templates",
+  //   content: () => {
+  //     return (
+  //       <p>Metallica, an iconic American heavy metal band, is renowned for their
+  //         powerful sound and intense performances that resonate deeply with
+  //         their audience. Formed in Los Angeles, California, they have become a
+  //         cultural icon in the heavy metal music industry. <br /> <br />Their
+  //         songs often reflect themes of aggression, social issues, and personal
+  //         struggles, capturing the essence of the heavy metal genre. With a
+  //         career spanning over four decades, Metallica has released numerous hit
+  //         albums and singles that have garnered them a massive fan following
+  //         both in the United States and abroad.
+  //       </p>
+  //     );
+  //   },
+  // },
+  // {
+  //   description: "Lord Himesh",
+  //   title: "Aap Ka Suroor",
+  //   src: "https://assets.aceternity.com/demos/aap-ka-suroor.jpeg",
+  //   ctaText: "Visit",
+  //   ctaLink: "https://ui.aceternity.com/templates",
+  //   content: () => {
+  //     return (
+  //       <p>Himesh Reshammiya, a renowned Indian music composer, singer, and
+  //         actor, is celebrated for his distinctive voice and innovative
+  //         compositions. Born in Mumbai, India, he has become a prominent figure
+  //         in the Bollywood music industry. <br /> <br />His songs often feature
+  //         a blend of contemporary and traditional Indian music, capturing the
+  //         essence of modern Bollywood soundtracks. With a career spanning over
+  //         two decades, Himesh Reshammiya has released numerous hit albums and
+  //         singles that have garnered him a massive fan following both in India
+  //         and abroad.
+  //       </p>
+  //     );
+  //   },
+  // },
 ];
